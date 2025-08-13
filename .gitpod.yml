@@ -1,10 +1,10 @@
 tasks:
   - name: Setup
     init: |
-      npm i -g http-server
+      npm i
     command: |
-      echo "Ready. Use the Ports panel to open the test page." && \
-      http-server testpage -p 5173 -c-1
+      echo "Ready. Serving testpage on 5173…" && \
+      npm run dev:testpage
 ports:
   - port: 5173
     onOpen: open-browser

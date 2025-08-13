@@ -1,14 +1,18 @@
 {
-  "name": "dobby-thread-writer-dev",
-  "version": "1.0.0",
   "private": true,
-  "description": "Helper scripts for developing and testing Dobby Thread Writer in Gitpod or locally.",
+  "name": "dobby-thread-writer-monorepo",
+  "version": "1.2.0",
+  "workspaces": ["extension", "worker"],
   "scripts": {
-    "pack": "bash scripts/pack.sh",
-    "serve:test": "http-server testpage -p 5173 -c-1",
-    "start": "npm run serve:test"
+    "dev:worker": "cd worker && wrangler dev",
+    "deploy:worker": "cd worker && wrangler publish",
+    "pack:ext": "cd extension && bash scripts/pack.sh",
+    "dev:testpage": "cd extension && npx http-server testpage -p 5173 -c-1",
+    "build:icons": "node extension/scripts/build-icons.mjs"
   },
   "devDependencies": {
-    "http-server": "^14.1.1"
+    "wrangler": "^3.73.0",
+    "http-server": "^14.1.1",
+    "sharp": "^0.33.2"
   }
 }

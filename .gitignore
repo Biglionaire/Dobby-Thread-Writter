@@ -1,0 +1,44 @@
+# ── Node / package managers
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# ── OS / IDE junk
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# ── Build artifacts / caches / test outputs
+dist/
+build/
+.cache/
+coverage/
+.nyc_output/
+tmp/
+*.coverage
+.env
+.env.*
+!.env.template
+
+# ── Chrome Extension
+extension/dist/
+extension/**/*.zip
+extension/src/config.js
+extension/icons/*.png
+
+# ── Test page caches
+extension/testpage/.cache/
+
+# ── Cloudflare / Miniflare / Wrangler
+.wrangler/
+**/.wrangler/
+worker/.dev.vars
+.mf/
+worker/.mf/
+.miniflare-*
+

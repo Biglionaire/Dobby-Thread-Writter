@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Dobby Thread Writer — Options</title>
+  <style>
+    :root{--bg-0:#0b1020;--bg-1:#0a0f1a;--ink:#e6eaf2;--muted:#9aa3b2;--card:rgba(255,255,255,0.06);--card-border:rgba(255,255,255,0.08)}
+    body{font:14px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);min-height:100vh;padding:16px;margin:0;
+      background:radial-gradient(1200px 800px at 0% 0%, rgba(124,58,237,.18), transparent 40%),
+                 radial-gradient(1000px 700px at 100% 0%, rgba(14,165,163,.18), transparent 45%),
+                 radial-gradient(1000px 700px at 100% 100%, rgba(20,184,166,.16), transparent 45%),
+                 radial-gradient(1000px 700px at 0% 100%, rgba(124,58,237,.16), transparent 40%),
+                 linear-gradient(180deg, var(--bg-0), var(--bg-1));}
+    .card{max-width:720px;margin:auto;background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:16px;backdrop-filter:blur(8px)}
+    input,select,textarea{background:rgba(255,255,255,.04);color:var(--ink);border:1px solid var(--card-border);border-radius:8px;padding:10px 12px;width:100%}
+    button{border:1px solid rgba(255,255,255,.12);background-image:linear-gradient(135deg, rgba(124,58,237,.35), rgba(14,165,163,.35));color:var(--ink);border-radius:10px;padding:10px 14px;cursor:pointer}
+    .row{display:flex;gap:8px;align-items:center;margin:8px 0}
+    .muted{color:var(--muted);font-size:12px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2 style="margin-top:0">⚙️ Dobby Thread Writer — Settings</h2>
+
+    <fieldset style="border:1px solid var(--card-border); padding:12px; border-radius:8px">
+      <legend>Fireworks API Key</legend>
+      <label><input type="radio" name="keymode" id="useDefault" checked> Use default key (bundled)</label>
+      <label><input type="radio" name="keymode" id="useCustom"> Use my key</label>
+      <input id="customApiKey" type="password" placeholder="fw-..." style="display:none" />
+      <div class="muted">*use with your own risk</div>
+    </fieldset>
+
+    <div class="row">
+      <label style="min-width:120px">Model</label>
+      <input id="model" value="accounts/sentientfoundation-serverless/models/dobby-mini-unhinged-plus-llama-3-1-8b" />
+    </div>
+    <div class="row">
+      <label style="min-width:120px">Language</label>
+      <select id="lang"><option value="en">EN</option><option value="id">ID</option></select>
+    </div>
+    <div class="row">
+      <label style="min-width:120px">Max tweets (legacy)</label>
+      <input id="maxTweets" type="number" min="5" max="25" value="12" />
+    </div>
+    <div class="row"><textarea id="defaultInstruction" placeholder="Default instruction (optional)"></textarea></div>
+
+    <div class="row"><button id="save">Save</button></div>
+
+    <h3>Twitter</h3>
+    <div class="row"><button id="twConnect">Connect Twitter</button><button id="twDisconnect">Disconnect</button><span id="twStatus" class="muted"></span></div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

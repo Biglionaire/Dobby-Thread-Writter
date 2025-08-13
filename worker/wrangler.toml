@@ -1,0 +1,11 @@
+name = "dobby-tweet-worker"
+main = "src/worker.js"
+compatibility_date = "2024-11-01"
+account_id = "d3c50574d06ee2b9afe7af94e38c0474"
+
+[vars]
+TW_SCOPES = "tweet.read tweet.write users.read offline.access"
+
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "6816175609414890b1cf710065f60905"

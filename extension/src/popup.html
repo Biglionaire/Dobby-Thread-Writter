@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Dobby Thread Writer</title>
+  <style>
+    :root { --bg-0:#0b1020; --bg-1:#0a0f1a; --ink:#e6eaf2; --muted:#9aa3b2; --card:rgba(255,255,255,0.06); --card-border:rgba(255,255,255,0.08); }
+    html, body { margin:0; padding:0; }
+    body {
+      font: 14px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: var(--ink); min-width: 420px; padding: 18px;
+      background: radial-gradient(1200px 800px at 0% 0%, rgba(124,58,237,.18), transparent 40%),
+                 radial-gradient(1000px 700px at 100% 0%, rgba(14,165,163,.18), transparent 45%),
+                 radial-gradient(1000px 700px at 100% 100%, rgba(20,184,166,.16), transparent 45%),
+                 radial-gradient(1000px 700px at 0% 100%, rgba(124,58,237,.16), transparent 40%),
+                 linear-gradient(180deg, var(--bg-0), var(--bg-1));
+    }
+    .card { background: var(--card); border: 1px solid var(--card-border); border-radius: 16px; padding: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.03); backdrop-filter: blur(8px); }
+    h3 { margin: 0 0 10px; font-weight: 700; letter-spacing: .2px; }
+    .row { display:flex; gap:8px; align-items:center; margin: 8px 0; }
+    select, button, textarea, input { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--card-border); background: rgba(255,255,255,.04); color: var(--ink); outline: none; }
+    textarea { min-height: 120px; resize: vertical; }
+    .small { min-height: 64px; }
+    .muted { color: var(--muted); font-size:12px; }
+    .hidden { display:none; }
+    button { cursor: pointer; font-weight: 600; border: 1px solid rgba(255,255,255,.12); background-image: linear-gradient(135deg, rgba(124,58,237,.35), rgba(14,165,163,.35)); transition: transform .06s ease, box-shadow .2s ease; box-shadow: 0 6px 20px rgba(124,58,237,.22), 0 6px 20px rgba(14,165,163,.18); }
+    button:hover { box-shadow: 0 10px 26px rgba(124,58,237,.26), 0 10px 26px rgba(14,165,163,.22); }
+    button:active { transform: translateY(1px); }
+    .btn-secondary { background-image: linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.04)); box-shadow: none; }
+    .footer { margin-top: 8px; display:flex; justify-content: space-between; align-items:center; gap:8px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h3>🧵 Dobby Thread Writer</h3>
+    <div id="status" class="muted hidden">Loading…</div>
+
+    <div class="row">
+      <button id="extract" class="btn-secondary">Extract from this page</button>
+      <button id="oneClick">1‑Click Summarize</button>
+    </div>
+    <div class="row"><textarea id="input" placeholder="Paste article text here (or click Extract)…"></textarea></div>
+    <div class="row"><textarea id="instruction" class="small" placeholder="Instruction to AI (e.g., 'Tokenomics only…')"></textarea></div>
+
+    <div class="row">
+      <select id="tone">
+        <option value="neutral">Neutral</option>
+        <option value="educational">Educational</option>
+        <option value="persuasive">Persuasive</option>
+        <option value="casual">Casual</option>
+        <option value="technical">Technical</option>
+      </select>
+      <select id="lang"><option value="en" selected>EN</option><option value="id">ID</option></select>
+    </div>
+
+    <div class="row">
+      <select id="lenMode"><option value="auto">Auto length </option><option value="custom">Custom…</option></select>
+      <input id="lenCustom" type="number" min="1" max="25" value="7" style="display:none"/>
+    </div>
+
+    <div class="row"><button id="summarize">Make Thread</button><button id="tweet" class="btn-secondary">Tweet Thread</button></div>
+
+    <div class="row"><textarea id="output" placeholder="Thread will appear here…"></textarea></div>
+    <div class="footer"><div class="muted">Tip: Set default key or connect Twitter in Options.</div><a class="muted" href="options.html" target="_blank" style="text-decoration:none">Options →</a></div>
+  </div>
+  
+  <div style="margin-top:6px; display:flex; justify-content:flex-end;">
+  <span style="color:#9aa3b2; font-size:12px;">built by
+    <a href="https://twitter.com/intent/follow?screen_name=biglionaire"
+       target="_blank" rel="noopener"
+       style="text-decoration:none;color:#e6eaf2;font-weight:600;"> biglionaire ↗</a>
+  </span>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
