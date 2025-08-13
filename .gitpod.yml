@@ -1,0 +1,14 @@
+tasks:
+  - name: Setup
+    init: |
+      npm i -g http-server
+    command: |
+      echo "Ready. Use the Ports panel to open the test page." && \
+      http-server testpage -p 5173 -c-1
+ports:
+  - port: 5173
+    onOpen: open-browser
+    visibility: public
+vscode:
+  extensions:
+    - esbenp.prettier-vscode
