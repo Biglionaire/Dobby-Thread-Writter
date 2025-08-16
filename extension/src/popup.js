@@ -17,11 +17,9 @@ async function sendToContent(type, payload) {
   if (!tab?.id) throw new Error("No active tab");
   if (isBlockedUrl(tab.url)) throw new Error("This page blocks extensions. Try another site.");
 
-  // 1) try message
   try {
     return await chrome.tabs.sendMessage(tab.id, { type, ...(payload ? { payload } : {}) });
   } catch (e) {
-    // 2) if content not present → inject then retry
     if (/Receiving end does not exist/i.test(String(e))) {
       await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["src/content.js"] });
       return await chrome.tabs.sendMessage(tab.id, { type, ...(payload ? { payload } : {}) });
@@ -35,7 +33,6 @@ async function extractFromActiveTab() {
   return (res && res.text) ? res.text : "";
 }
 
-// Auto-extract when popup opens (show friendly status if blocked)
 (async function autoExtractOnOpen() {
   const status = $("status");
   try {

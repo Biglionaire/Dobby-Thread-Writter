@@ -79,11 +79,10 @@ function buildThreadMessages({ text, tone, lang, maxTweets, instruction }) {
 function normalizeToTweets(raw, targetCount) {
   if (!raw) return [];
   let blocks = raw
-    .split(/\n{2,}|\r?\n\r?\n/g) // pisah per paragraf/blank line
+    .split(/\n{2,}|\r?\n\r?\n/g) 
     .map(s => s.trim())
     .filter(Boolean)
     .map(l => l
-      // buang numbering/bullet + **bold**
       .replace(/^\(?\d+\/\d+\)?[.)-]?\s*/i, "")
       .replace(/^\(?\d+\)?[.)-]?\s*/i, "")
       .replace(/^[-•]\s*/, "")
@@ -91,21 +90,16 @@ function normalizeToTweets(raw, targetCount) {
       .trim()
     );
 
-  // Jaga agar target jumlah kira-kira sesuai
   if (targetCount && blocks.length > targetCount) blocks = blocks.slice(0, targetCount);
 
   const tweets = [];
   for (let i = 0; i < blocks.length; i++) {
     let item = blocks[i];
-
-    // Pastikan "Title\n\nBody"
     if (!/\n{2,}/.test(item)) {
-      // heuristik: ambil sebelum titik/colon/dash sebagai Title
       const m = item.match(/^(.{12,80}?)[.:–-]\s+(.*)$/s);
       if (m) item = `${m[1]}\n\n${m[2]}`;
     }
 
-    // Clamp 280 chars—jangan potong title
     if (item.length > 280) {
       const [title, body = ""] = item.split(/\n{2,}/);
       const room = Math.max(0, 280 - (title?.length || 0) - 2);
@@ -113,7 +107,6 @@ function normalizeToTweets(raw, targetCount) {
       item = title ? `${title}\n\n${shortBody}`.slice(0, 280) : item.slice(0, 280);
     }
 
-    // Jika terlalu pendek, gabung dengan blok berikutnya (sekali)
     if (item.length < 80 && i + 1 < blocks.length) {
       item = `${item}\n\n${blocks[i + 1]}`.slice(0, 280);
       i += 1;
@@ -261,7 +254,6 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
         }
 
         if (!r.ok) {
-          // tampilkan hint khusus untuk 401/429 agar gampang debug
           if (r.status === 401) {
             throw new Error(`Tweet failed 401 — Invalid/expired session. Re-connect Twitter in Options.\n${bodyText.slice(0, 300)}`);
           }
@@ -281,5 +273,5 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     }
   })();
 
-  return true; // keep channel open for async sendResponse
+  return true;
 });

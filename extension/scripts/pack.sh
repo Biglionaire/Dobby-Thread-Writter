@@ -26,6 +26,7 @@ zip -r "$ZIP" . \
   -x "**/.git*" \
   -x "**/.DS_Store" \
   -x "**/.idea/*" \
-  -x "**/.vscode/*"
+  -x "**/.vscode/*" \
+  -x "scripts/*" 
 
 echo "Built $ZIP"

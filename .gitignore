@@ -24,12 +24,14 @@ tmp/
 .env
 .env.*
 !.env.template
+scripts
 
 # ── Chrome Extension
 extension/dist/
 extension/**/*.zip
 extension/src/config.js
 extension/icons/*.png
+extension/scripts/
 
 # ── Test page caches
 extension/testpage/.cache/
@@ -41,4 +43,5 @@ worker/.dev.vars
 .mf/
 worker/.mf/
 .miniflare-*
-
+scripts/
+worker/

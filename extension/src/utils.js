@@ -33,7 +33,6 @@ export function packTweets(lines, { maxLen = 275, minLen = 220 } = {}) {
     cur = "";
   };
 
-  // Pecah ke kalimat, bersihkan bullet
   const parts = [];
   for (const L of lines) {
     (L || "")
@@ -44,7 +43,6 @@ export function packTweets(lines, { maxLen = 275, minLen = 220 } = {}) {
 
   for (const p of parts) {
     if (!p) continue;
-    // muat ke cur kalau masih muat
     if ((cur ? cur + " " + p : p).length <= maxLen) {
       cur = cur ? cur + " " + p : p;
       if (cur.length >= minLen) push();
@@ -52,7 +50,6 @@ export function packTweets(lines, { maxLen = 275, minLen = 220 } = {}) {
       if (cur) push();
       if (p.length <= maxLen) { cur = p; push(); }
       else {
-        // sangat panjang → hard split
         for (let i = 0; i < p.length; i += maxLen) out.push(p.slice(i, i + maxLen));
       }
     }
